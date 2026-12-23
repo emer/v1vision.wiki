@@ -742,7 +742,7 @@ const FiltersN Filters = 3
 
 var _FiltersValueMap = map[string]Filters{`On`: 0, `Off`: 1, `Net`: 2}
 
-var _FiltersDescMap = map[Filters]string{0: ``, 1: ``, 2: ``}
+var _FiltersDocMap = map[Filters]string{0: `On is the (by convention) smaller on-center peak filter.`, 1: `Off is the larger off-center surround filter.`, 2: `Net is On - Off, separately normalized so that application to a uniform field results in a zero. This is for spatial contrast filtering.`}
 
 var _FiltersMap = map[Filters]string{0: `On`, 1: `Off`, 2: `Net`}
 
@@ -761,8 +761,8 @@ func (i Filters) Int64() int64 { <span class="cov0" title="0">return int64(i) }<
 // SetInt64 sets the Filters value from an int64.
 func (i *Filters) SetInt64(in int64) { <span class="cov0" title="0">*i = Filters(in) }</span>
 
-// Desc returns the description of the Filters value.
-func (i Filters) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _FiltersDescMap) }</span>
+// Doc returns the description of the Filters value.
+func (i Filters) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _FiltersDocMap) }</span>
 
 // FiltersValues returns all possible values for the type Filters.
 func FiltersValues() []Filters { <span class="cov0" title="0">return _FiltersValues }</span>
@@ -791,7 +791,7 @@ import (
 
         "cogentcore.org/core/base/errors"
         "cogentcore.org/core/base/imagex"
-        "cogentcore.org/core/base/timer"
+        "cogentcore.org/core/base/profile"
         "cogentcore.org/core/core"
         "cogentcore.org/core/math32"
         "cogentcore.org/core/tree"
@@ -969,7 +969,7 @@ func (vi *Vis) Filter() error { //types:add
         if err != nil </span>{
                 <span class="cov0" title="0">return errors.Log(err)
 </span>        }
-        <span class="cov0" title="0">tmr := timer.Time{}
+        <span class="cov0" title="0">tmr := profile.Time{}
         tmr.Start()
         for range 100 </span>{
                 <span class="cov0" title="0">vi.V1.Run()
@@ -1053,7 +1053,7 @@ import (
 
         "cogentcore.org/core/base/errors"
         "cogentcore.org/core/base/imagex"
-        "cogentcore.org/core/base/timer"
+        "cogentcore.org/core/base/profile"
         "cogentcore.org/core/core"
         "cogentcore.org/core/math32"
         "cogentcore.org/core/tree"
@@ -1312,7 +1312,7 @@ func (vi *Vis) Filter() error { //types:add
         if err != nil </span>{
                 <span class="cov0" title="0">return errors.Log(err)
 </span>        }
-        <span class="cov0" title="0">tmr := timer.Time{}
+        <span class="cov0" title="0">tmr := profile.Time{}
         tmr.Start()
         for range 1 </span>{
                 <span class="cov0" title="0">vi.V1.Run()
@@ -1456,7 +1456,7 @@ import (
 
         "cogentcore.org/core/base/errors"
         "cogentcore.org/core/base/imagex"
-        "cogentcore.org/core/base/timer"
+        "cogentcore.org/core/base/profile"
         "cogentcore.org/core/core"
         "cogentcore.org/core/math32"
         "cogentcore.org/core/tree"
@@ -1587,7 +1587,7 @@ func (vi *Vis) Filter() error { //types:add
         if err != nil </span>{
                 <span class="cov0" title="0">return errors.Log(err)
 </span>        }
-        <span class="cov0" title="0">tmr := timer.Time{}
+        <span class="cov0" title="0">tmr := profile.Time{}
         tmr.Start()
         for range 1000 </span>{
                 <span class="cov0" title="0">vi.V1.Run()
@@ -1921,7 +1921,7 @@ package main
 import (
         "fmt"
 
-        "cogentcore.org/core/base/timer"
+        "cogentcore.org/core/base/profile"
         "cogentcore.org/core/core"
         "cogentcore.org/core/tree"
         _ "cogentcore.org/lab/gosl/slbool/slboolcore" // include to get gui views
@@ -1961,7 +1961,7 @@ func (vi *Vis) Filter() error { //types:add
         if err != nil </span>{
                 <span class="cov0" title="0">return err
 </span>        }
-        <span class="cov0" title="0">tmr := timer.Time{}
+        <span class="cov0" title="0">tmr := profile.Time{}
         tmr.Start()
         for range 1 </span>{
                 <span class="cov0" title="0">vi.RunImages(vi.Image.Images...)
@@ -2025,7 +2025,7 @@ import (
 
         "cogentcore.org/core/base/errors"
         "cogentcore.org/core/base/imagex"
-        "cogentcore.org/core/base/timer"
+        "cogentcore.org/core/base/profile"
         "cogentcore.org/core/core"
         "cogentcore.org/core/math32"
         "cogentcore.org/core/tree"
@@ -2235,7 +2235,7 @@ func (vi *Vis) Filter() error { //types:add
         if err != nil </span>{
                 <span class="cov0" title="0">return errors.Log(err)
 </span>        }
-        <span class="cov0" title="0">tmr := timer.Time{}
+        <span class="cov0" title="0">tmr := profile.Time{}
         tmr.Start()
         for range 1000 </span>{
                 <span class="cov0" title="0">vi.V1.Run()
@@ -2914,7 +2914,7 @@ const DirectionsN Directions = 4
 
 var _DirectionsValueMap = map[string]Directions{`Left`: 0, `Right`: 1, `Down`: 2, `Up`: 3}
 
-var _DirectionsDescMap = map[Directions]string{0: ``, 1: ``, 2: ``, 3: ``}
+var _DirectionsDocMap = map[Directions]string{0: ``, 1: ``, 2: ``, 3: ``}
 
 var _DirectionsMap = map[Directions]string{0: `Left`, 1: `Right`, 2: `Down`, 3: `Up`}
 
@@ -2933,8 +2933,8 @@ func (i Directions) Int64() int64 { <span class="cov0" title="0">return int64(i)
 // SetInt64 sets the Directions value from an int64.
 func (i *Directions) SetInt64(in int64) { <span class="cov0" title="0">*i = Directions(in) }</span>
 
-// Desc returns the description of the Directions value.
-func (i Directions) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _DirectionsDescMap) }</span>
+// Doc returns the description of the Directions value.
+func (i Directions) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _DirectionsDocMap) }</span>
 
 // DirectionsValues returns all possible values for the type Directions.
 func DirectionsValues() []Directions { <span class="cov0" title="0">return _DirectionsValues }</span>
@@ -4835,7 +4835,7 @@ const GPUVarsN GPUVars = 8
 
 var _GPUVarsValueMap = map[string]GPUVars{`CurOpVar`: 0, `KWTAsVar`: 1, `FiltersVar`: 2, `ImagesVar`: 3, `ValuesVar`: 4, `Values4DVar`: 5, `ScalarsVar`: 6, `InhibsVar`: 7}
 
-var _GPUVarsDescMap = map[GPUVars]string{0: ``, 1: ``, 2: ``, 3: ``, 4: ``, 5: ``, 6: ``, 7: ``}
+var _GPUVarsDocMap = map[GPUVars]string{0: ``, 1: ``, 2: ``, 3: ``, 4: ``, 5: ``, 6: ``, 7: ``}
 
 var _GPUVarsMap = map[GPUVars]string{0: `CurOpVar`, 1: `KWTAsVar`, 2: `FiltersVar`, 3: `ImagesVar`, 4: `ValuesVar`, 5: `Values4DVar`, 6: `ScalarsVar`, 7: `InhibsVar`}
 
@@ -4854,8 +4854,8 @@ func (i GPUVars) Int64() int64 { <span class="cov0" title="0">return int64(i) }<
 // SetInt64 sets the GPUVars value from an int64.
 func (i *GPUVars) SetInt64(in int64) { <span class="cov0" title="0">*i = GPUVars(in) }</span>
 
-// Desc returns the description of the GPUVars value.
-func (i GPUVars) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _GPUVarsDescMap) }</span>
+// Doc returns the description of the GPUVars value.
+func (i GPUVars) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _GPUVarsDocMap) }</span>
 
 // GPUVarsValues returns all possible values for the type GPUVars.
 func GPUVarsValues() []GPUVars { <span class="cov0" title="0">return _GPUVarsValues }</span>
@@ -4880,7 +4880,7 @@ const InhibVarsN InhibVars = 9
 
 var _InhibVarsValueMap = map[string]InhibVars{`FFi`: 0, `FBi`: 1, `Gi`: 2, `GiOrig`: 3, `LayGi`: 4, `GeAvg`: 5, `GeMax`: 6, `ActAvg`: 7, `ActMax`: 8}
 
-var _InhibVarsDescMap = map[InhibVars]string{0: `computed feedforward inhibition`, 1: `computed feedback inhibition (total)`, 2: `overall value of the inhibition. This is what is added into the unit Gi inhibition level (along with any synaptic unit-driven inhibition)`, 3: `original value of the inhibition (before pool or other effects)`, 4: `for pools, this is the layer-level inhibition that is MAX&amp;#39;d with the pool-level inhibition to produce the net inhibition.`, 5: `average Ge excitatory conductance values, which drive FF inhibition`, 6: `max Ge excitatory conductance values, which drive FF inhibition`, 7: `average Act activation values, which drive FB inhibition`, 8: `max Act activation values, which drive FB inhibition`}
+var _InhibVarsDocMap = map[InhibVars]string{0: `computed feedforward inhibition`, 1: `computed feedback inhibition (total)`, 2: `overall value of the inhibition. This is what is added into the unit Gi inhibition level (along with any synaptic unit-driven inhibition)`, 3: `original value of the inhibition (before pool or other effects)`, 4: `for pools, this is the layer-level inhibition that is MAX&amp;#39;d with the pool-level inhibition to produce the net inhibition.`, 5: `average Ge excitatory conductance values, which drive FF inhibition`, 6: `max Ge excitatory conductance values, which drive FF inhibition`, 7: `average Act activation values, which drive FB inhibition`, 8: `max Act activation values, which drive FB inhibition`}
 
 var _InhibVarsMap = map[InhibVars]string{0: `FFi`, 1: `FBi`, 2: `Gi`, 3: `GiOrig`, 4: `LayGi`, 5: `GeAvg`, 6: `GeMax`, 7: `ActAvg`, 8: `ActMax`}
 
@@ -4899,8 +4899,8 @@ func (i InhibVars) Int64() int64 { <span class="cov0" title="0">return int64(i) 
 // SetInt64 sets the InhibVars value from an int64.
 func (i *InhibVars) SetInt64(in int64) { <span class="cov0" title="0">*i = InhibVars(in) }</span>
 
-// Desc returns the description of the InhibVars value.
-func (i InhibVars) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _InhibVarsDescMap) }</span>
+// Doc returns the description of the InhibVars value.
+func (i InhibVars) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _InhibVarsDocMap) }</span>
 
 // InhibVarsValues returns all possible values for the type InhibVars.
 func InhibVarsValues() []InhibVars { <span class="cov0" title="0">return _InhibVarsValues }</span>
@@ -4927,7 +4927,7 @@ const OperationsN Operations = 24
 
 var _OperationsValueMap = map[string]Operations{`NoOp`: 0, `WrapPad`: 1, `EdgeAvg`: 2, `FadePad`: 3, `LMSOpponents`: 4, `LMSComponents`: 5, `ConvolveImage`: 6, `ConvolveDiff`: 7, `LogValues`: 8, `MaxScalar`: 9, `SumScalar`: 10, `MeanScalar`: 11, `NormDiv`: 12, `NeighInhib4`: 13, `KWTAInhib`: 14, `MaxPool`: 15, `MaxPolarity`: 16, `MaxCopy`: 17, `LenSum4`: 18, `EndStop4`: 19, `To4D`: 20, `MotionIntegrate`: 21, `MotionStar`: 22, `MotionFullField`: 23}
 
-var _OperationsDescMap = map[Operations]string{0: ``, 1: `WrapPad wraps given padding width of float32 image around sides i.e., padding for left side of image is the (mirrored) bits from the right side of image, etc. InImage -&amp;gt; OutImage, over InImageRGB (if 3, does all).`, 2: `EdgeAvg computes the average r,g,b values around the edges of an image, storing into Scalars. These are then used for FadePad.`, 3: `FadePad wraps given padding width of float32 image around sides i.e., padding for left side of image is the (mirrored) bits from the right side of image, etc, and fades result toward average edge value (passed in as arg). InImage -&amp;gt; OutImage, over InImageRGB (if 3, does all).`, 4: `LMSOpponents computes Long-Medium-Short (RGB) perceptually-based color opponent values from InImage -&amp;gt; OutImage. 0 = RedGreen (L-M), 1 = White-Black (grey), 2 = BlueYellow (S-(LM)),`, 5: `LMSComponents computes Long-Medium-Short (RGB) perceptually-based color component values from InImage -&amp;gt; OutImage1, OutImage2. For each image, the organization of components is designed to align with the RGB components, using grey to fill in the extra bit. Image1: 0 = Red (L), 1 = Green (M), 2 = Grey Image2: 0 = Yellow (LM), 1 = Grey, 2 = Blue (S),`, 6: `ConvolveImage applies a filter to Image, writing to Values. InImage -&amp;gt; OutValue, using FilterType, FilterN`, 7: `ConvolveDiff applies two different filters to two different [Image, component] inputs, computing their difference, with positive values in 0 and negative values in 1 polarity, at given feature dimension (innermost Values dimension). This is used to compute e.g., on-center DoG to one color component minus off-center to another component.`, 8: `LogValues sets values to 1 + log of values * Gain. InValue -&amp;gt; OutValue (can be the same).`, 9: `MaxScalar computes Max over values. InValue = values, OutScalar = result.`, 10: `SumScalar computes Sum over values InValue = values, OutScalar = result.`, 11: `MeanScalar computes Mean over values InValue = values, OutScalar = result.`, 12: `NormDiv normalizes values by scalar InValue -&amp;gt; OutValue (can be same), InScalar = norm factor.`, 13: `NeighInhib4 computes neighbor inhibition, as an optional preliminary step prior to KWTA. Currently only works with 4 angles (n features=4). Each unit gets inhibition from same feature in nearest orthogonal neighbors. Reduces redundancy of feature code.`, 14: `KWTAInhib computes k-winners-take-all inhibition, rate-code version, based on overall levels of activity, over multiple iterations.`, 15: `MaxPool performs max-pooling over given pool size and spacing, effectively reducing the dimensionality of the output by the spacing factor. Size must = spacing or 2 * spacing.`, 16: `MaxPolarity performs max-pooling over the polarity (on vs. off) dimension.`, 17: `MaxCopy performs simple max over 2 different values, for aggregating different channels (e.g., colors) into a summary, without changing the dimensionality.`, 18: `LenSum4 performs V1 complex-cell length-summing, extending the receptive field along the orientation angle one step. Works on output from [MaxPolarity] (first polarity dimension), only for the 4 angles case.`, 19: `EndStop4 performs V1 complex-cell end-stop, detecting an orthoginal angle at the end of a length-sum line. Only for the 4 angles case.`, 20: `To4D copies from Values to Values4D for aggregating final results across multiple feature dimensions (e.g., for assembling full V1 complex).`, 21: `MotionIntegrate does fast and slow motion integration from values to values: InValue -&amp;gt; OutValue (should be different)`, 22: `MotionStar computes starburst-style motion on integrated fast and slow input values. Result is 4 * FilterN filter outputs, for Left, Right, Down, Up motion directions. InValue -&amp;gt; OutValue (different, X and Y are -1 in output).`, 23: `MotionFullField computes full-field summary of output from MotionStar, into 4 Scalars for Left, Right, Down, Up. Opposite directions compete. OutScalar[0-3] = instantaneous full-field values per this frame OutScalar[4-7] = integrated full-field values over time`}
+var _OperationsDocMap = map[Operations]string{0: ``, 1: `WrapPad wraps given padding width of float32 image around sides i.e., padding for left side of image is the (mirrored) bits from the right side of image, etc. InImage -&amp;gt; OutImage, over InImageRGB (if 3, does all).`, 2: `EdgeAvg computes the average r,g,b values around the edges of an image, storing into Scalars. These are then used for FadePad.`, 3: `FadePad wraps given padding width of float32 image around sides i.e., padding for left side of image is the (mirrored) bits from the right side of image, etc, and fades result toward average edge value (passed in as arg). InImage -&amp;gt; OutImage, over InImageRGB (if 3, does all).`, 4: `LMSOpponents computes Long-Medium-Short (RGB) perceptually-based color opponent values from InImage -&amp;gt; OutImage. 0 = RedGreen (L-M), 1 = White-Black (grey), 2 = BlueYellow (S-(LM)),`, 5: `LMSComponents computes Long-Medium-Short (RGB) perceptually-based color component values from InImage -&amp;gt; OutImage1, OutImage2. For each image, the organization of components is designed to align with the RGB components, using grey to fill in the extra bit. Image1: 0 = Red (L), 1 = Green (M), 2 = Grey Image2: 0 = Yellow (LM), 1 = Grey, 2 = Blue (S),`, 6: `ConvolveImage applies a filter to Image, writing to Values. InImage -&amp;gt; OutValue, using FilterType, FilterN`, 7: `ConvolveDiff applies two different filters to two different [Image, component] inputs, computing their difference, with positive values in 0 and negative values in 1 polarity, at given feature dimension (innermost Values dimension). This is used to compute e.g., on-center DoG to one color component minus off-center to another component.`, 8: `LogValues sets values to 1 + log of values * Gain. InValue -&amp;gt; OutValue (can be the same).`, 9: `MaxScalar computes Max over values. InValue = values, OutScalar = result.`, 10: `SumScalar computes Sum over values InValue = values, OutScalar = result.`, 11: `MeanScalar computes Mean over values InValue = values, OutScalar = result.`, 12: `NormDiv normalizes values by scalar InValue -&amp;gt; OutValue (can be same), InScalar = norm factor.`, 13: `NeighInhib4 computes neighbor inhibition, as an optional preliminary step prior to KWTA. Currently only works with 4 angles (n features=4). Each unit gets inhibition from same feature in nearest orthogonal neighbors. Reduces redundancy of feature code.`, 14: `KWTAInhib computes k-winners-take-all inhibition, rate-code version, based on overall levels of activity, over multiple iterations.`, 15: `MaxPool performs max-pooling over given pool size and spacing, effectively reducing the dimensionality of the output by the spacing factor. Size must = spacing or 2 * spacing.`, 16: `MaxPolarity performs max-pooling over the polarity (on vs. off) dimension.`, 17: `MaxCopy performs simple max over 2 different values, for aggregating different channels (e.g., colors) into a summary, without changing the dimensionality.`, 18: `LenSum4 performs V1 complex-cell length-summing, extending the receptive field along the orientation angle one step. Works on output from [MaxPolarity] (first polarity dimension), only for the 4 angles case.`, 19: `EndStop4 performs V1 complex-cell end-stop, detecting an orthoginal angle at the end of a length-sum line. Only for the 4 angles case.`, 20: `To4D copies from Values to Values4D for aggregating final results across multiple feature dimensions (e.g., for assembling full V1 complex).`, 21: `MotionIntegrate does fast and slow motion integration from values to values: InValue -&amp;gt; OutValue (should be different)`, 22: `MotionStar computes starburst-style motion on integrated fast and slow input values. Result is 4 * FilterN filter outputs, for Left, Right, Down, Up motion directions. InValue -&amp;gt; OutValue (different, X and Y are -1 in output).`, 23: `MotionFullField computes full-field summary of output from MotionStar, into 4 Scalars for Left, Right, Down, Up. Opposite directions compete. OutScalar[0-3] = instantaneous full-field values per this frame OutScalar[4-7] = integrated full-field values over time`}
 
 var _OperationsMap = map[Operations]string{0: `NoOp`, 1: `WrapPad`, 2: `EdgeAvg`, 3: `FadePad`, 4: `LMSOpponents`, 5: `LMSComponents`, 6: `ConvolveImage`, 7: `ConvolveDiff`, 8: `LogValues`, 9: `MaxScalar`, 10: `SumScalar`, 11: `MeanScalar`, 12: `NormDiv`, 13: `NeighInhib4`, 14: `KWTAInhib`, 15: `MaxPool`, 16: `MaxPolarity`, 17: `MaxCopy`, 18: `LenSum4`, 19: `EndStop4`, 20: `To4D`, 21: `MotionIntegrate`, 22: `MotionStar`, 23: `MotionFullField`}
 
@@ -4946,8 +4946,8 @@ func (i Operations) Int64() int64 { <span class="cov0" title="0">return int64(i)
 // SetInt64 sets the Operations value from an int64.
 func (i *Operations) SetInt64(in int64) { <span class="cov0" title="0">*i = Operations(in) }</span>
 
-// Desc returns the description of the Operations value.
-func (i Operations) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _OperationsDescMap) }</span>
+// Doc returns the description of the Operations value.
+func (i Operations) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _OperationsDocMap) }</span>
 
 // OperationsValues returns all possible values for the type Operations.
 func OperationsValues() []Operations { <span class="cov0" title="0">return _OperationsValues }</span>
